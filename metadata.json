@@ -1,0 +1,9 @@
+
+{
+  "name": "ISL Vision - Real-Time Sign Language Translator",
+  "description": "A cutting-edge Indian Sign Language (ISL) to speech translator using Gemini's multimodal vision capabilities and high-fidelity text-to-speech.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

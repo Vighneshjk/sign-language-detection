@@ -1,0 +1,13 @@
+django>=5.0.0
+djangorestframework
+djangorestframework-simplejwt
+django-cors-headers
+mediapipe
+opencv-python-headless
+tensorflow
+gTTS
+numpy<2.0
+pandas
+scikit-learn
+psycopg2-binary
+gunicorn

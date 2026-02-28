@@ -1,0 +1,556 @@
+/* ═══════════════════════════════════════════════════════════════════
+   ISL Vision — ULTRA CINEMATIC Design System v3.0
+   ═══════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #020408;
+  --bg-card: rgba(5, 14, 28, 0.78);
+  --cyan: #00f5ff;
+  --blue: #0060ff;
+  --purple: #7800ff;
+  --red: #ff003c;
+  --border: rgba(0, 245, 255, 0.08);
+  --border-h: rgba(0, 245, 255, 0.30);
+  --glow-s: 0 0 20px rgba(0, 245, 255, 0.35), 0 0 60px rgba(0, 245, 255, 0.10);
+  --glow-l: 0 0 40px rgba(0, 245, 255, 0.50), 0 0 120px rgba(0, 245, 255, 0.15);
+}
+
+html,
+body,
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bg);
+  color: #e2e8f0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── 1. DEEP SPACE AMBIENT ─────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 12% 5%, rgba(0, 70, 255, 0.11) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 65% at 88% 95%, rgba(0, 245, 255, 0.07) 0%, transparent 58%),
+    radial-gradient(ellipse 50% 45% at 50% 50%, rgba(120, 0, 255, 0.05) 0%, transparent 70%);
+}
+
+/* ── 2. PERSPECTIVE GRID ────────────────────────────────────────── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(0, 245, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 255, 0.022) 1px, transparent 1px);
+  background-size: 55px 55px;
+}
+
+/* ── 3. CRT HORIZONTAL SCANLINES ────────────────────────────────── */
+#root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  background: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.04) 2px,
+      rgba(0, 0, 0, 0.04) 4px);
+}
+
+/* ── 4. VIGNETTE ─────────────────────────────────────────────────── */
+#root::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9997;
+  background: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 50%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* ── 5. FILM GRAIN ───────────────────────────────────────────────── */
+@keyframes grain {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  10% {
+    transform: translate(-2%, -3%);
+  }
+
+  20% {
+    transform: translate(3%, 2%);
+  }
+
+  30% {
+    transform: translate(-1%, 4%);
+  }
+
+  40% {
+    transform: translate(4%, -1%);
+  }
+
+  50% {
+    transform: translate(-3%, 1%);
+  }
+
+  60% {
+    transform: translate(1%, -4%);
+  }
+
+  70% {
+    transform: translate(-4%, 3%);
+  }
+
+  80% {
+    transform: translate(2%, 1%);
+  }
+
+  90% {
+    transform: translate(-1%, -2%);
+  }
+}
+
+.grain-overlay {
+  position: fixed;
+  inset: -200%;
+  pointer-events: none;
+  z-index: 9999;
+  width: 400%;
+  height: 400%;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.18s steps(1) infinite;
+}
+
+/* ── 6. GLASS ────────────────────────────────────────────────────── */
+.glass {
+  background: rgba(5, 14, 28, 0.72);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid var(--border);
+}
+
+.glass-bright {
+  background: rgba(8, 20, 40, 0.75);
+  backdrop-filter: blur(30px) saturate(200%);
+  border: 1px solid rgba(0, 245, 255, 0.14);
+}
+
+/* ── 7. NEON GLOWS ──────────────────────────────────────────────── */
+.neon-glow {
+  box-shadow: var(--glow-s);
+}
+
+.neon-glow-lg {
+  box-shadow: var(--glow-l);
+}
+
+.neon-text {
+  text-shadow: 0 0 20px rgba(0, 245, 255, 0.9), 0 0 60px rgba(0, 245, 255, 0.4);
+}
+
+.purple-glow {
+  box-shadow: 0 0 24px rgba(120, 0, 255, 0.35), 0 0 70px rgba(120, 0, 255, 0.10);
+}
+
+.red-glow {
+  box-shadow: 0 0 18px rgba(255, 0, 60, 0.40), 0 0 50px rgba(255, 0, 60, 0.10);
+}
+
+/* ── 8. SCANNING LINE ───────────────────────────────────────────── */
+.scanline {
+  background: linear-gradient(to bottom, transparent, rgba(0, 245, 255, 0.14), transparent);
+  height: 140px;
+  width: 100%;
+  position: absolute;
+  z-index: 10;
+  animation: scan 4s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scan {
+  from {
+    top: -140px;
+  }
+
+  to {
+    top: 100%;
+  }
+}
+
+/* ── 9. TEXT GLITCH keyframes ───────────────────────────────────── */
+@keyframes glitch-clip-1 {
+  0% {
+    clip-path: inset(40% 0 61% 0);
+    transform: translate(-2px, 1px);
+  }
+
+  20% {
+    clip-path: inset(92% 0 1% 0);
+    transform: translate(2px, -1px);
+  }
+
+  40% {
+    clip-path: inset(43% 0 1% 0);
+    transform: translate(1px, 2px);
+  }
+
+  60% {
+    clip-path: inset(25% 0 58% 0);
+    transform: translate(-2px, 0);
+  }
+
+  80% {
+    clip-path: inset(54% 0 7% 0);
+    transform: translate(0, 1px);
+  }
+
+  100% {
+    clip-path: inset(58% 0 43% 0);
+    transform: translate(2px, -2px);
+  }
+}
+
+@keyframes glitch-clip-2 {
+  0% {
+    clip-path: inset(24% 0 29% 0);
+    transform: translate(2px, -1px);
+  }
+
+  20% {
+    clip-path: inset(9% 0 72% 0);
+    transform: translate(-2px, 2px);
+  }
+
+  40% {
+    clip-path: inset(81% 0 3% 0);
+    transform: translate(1px, -1px);
+  }
+
+  60% {
+    clip-path: inset(3% 0 46% 0);
+    transform: translate(-1px, 2px);
+  }
+
+  80% {
+    clip-path: inset(20% 0 60% 0);
+    transform: translate(2px, 0);
+  }
+
+  100% {
+    clip-path: inset(67% 0 8% 0);
+    transform: translate(-2px, 1px);
+  }
+}
+
+.glitch-active::before,
+.glitch-active::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.glitch-active::before {
+  color: #ff003c;
+  animation: glitch-clip-1 0.3s infinite linear alternate-reverse;
+  mix-blend-mode: screen;
+  opacity: 0.7;
+}
+
+.glitch-active::after {
+  color: #0066ff;
+  animation: glitch-clip-2 0.3s infinite linear alternate-reverse;
+  mix-blend-mode: screen;
+  opacity: 0.7;
+}
+
+/* ── 10. ELECTRIC ARC ───────────────────────────────────────────── */
+@keyframes arc-flicker {
+
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  3% {
+    opacity: 0.9;
+    transform: scaleX(1.02) skewY(0.5deg);
+  }
+
+  6% {
+    opacity: 0;
+  }
+
+  9% {
+    opacity: 0.7;
+    transform: scaleX(0.98) skewY(-0.3deg);
+  }
+
+  12% {
+    opacity: 0;
+  }
+}
+
+.electric-arc {
+  animation: arc-flicker 4s ease-in-out infinite;
+  background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.7), rgba(120, 0, 255, 0.4), transparent);
+  height: 1px;
+  width: 100%;
+  position: absolute;
+  left: 0;
+  box-shadow: 0 0 8px rgba(0, 245, 255, 0.5);
+}
+
+/* ── 11. HOLOGRAPHIC SHIMMER ────────────────────────────────────── */
+@keyframes holo-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.holo-border {
+  position: relative;
+  isolation: isolate;
+}
+
+.holo-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg, transparent 60%, #00f5ff 72%, #7800ff 80%, transparent 90%);
+  animation: holo-rotate 5s linear infinite;
+  z-index: -1;
+}
+
+.holo-border::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(5, 14, 28, 0.78);
+  backdrop-filter: blur(28px);
+  z-index: -1;
+}
+
+/* ── 12. CORNER BRACKETS ────────────────────────────────────────── */
+.corner-tl,
+.corner-br {
+  position: relative;
+}
+
+.corner-tl::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 18px;
+  height: 18px;
+  border-top: 2px solid rgba(0, 245, 255, 0.5);
+  border-left: 2px solid rgba(0, 245, 255, 0.5);
+}
+
+.corner-br::after {
+  content: '';
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 18px;
+  height: 18px;
+  border-bottom: 2px solid rgba(0, 245, 255, 0.5);
+  border-right: 2px solid rgba(0, 245, 255, 0.5);
+}
+
+/* ── 13. SCROLLBARS ─────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020408;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 245, 255, 0.28);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 245, 255, 0.60);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 2px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 245, 255, 0.18);
+  border-radius: 99px;
+}
+
+/* ── 14. TYPOGRAPHY UTILITIES ───────────────────────────────────── */
+.font-orbitron {
+  font-family: 'Orbitron', monospace;
+}
+
+.font-rajdhani {
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.grad-text {
+  background: linear-gradient(135deg, #00f5ff 0%, #0060ff 50%, #7800ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── 15. FLOATING / BREATHING ───────────────────────────────────── */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.float {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* ── 16. PULSE RING ─────────────────────────────────────────────── */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.pulse-ring {
+  position: relative;
+}
+
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(0, 245, 255, 0.5);
+  animation: pulse-ring 2.2s ease-out infinite;
+}
+
+/* ── 17. CURSOR BLINK ───────────────────────────────────────────── */
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+.cursor {
+  animation: blink 1.1s step-end infinite;
+}
+
+/* ── 18. DATA STREAM TEXT ───────────────────────────────────────── */
+@keyframes data-fall {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 0.6;
+  }
+
+  to {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.data-stream-char {
+  display: inline-block;
+  font-family: 'Courier New', monospace;
+  color: rgba(0, 245, 255, 0.4);
+  animation: data-fall 3s linear infinite;
+}
+
+/* ── 19. AUTOCOMPLETE OVERRIDE ───────────────────────────────────── */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px rgba(5, 14, 28, 0.95) inset;
+  -webkit-text-fill-color: #e2e8f0;
+  transition: background-color 5000s 0s;
+}
+
+/* ── 20. REDUCED MOTION ─────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+
+  .scanline,
+  .grain-overlay {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
