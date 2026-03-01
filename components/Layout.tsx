@@ -139,7 +139,7 @@ const Layout: React.FC<LayoutProps> = ({ children, activeTab, setActiveTab, user
                 style={{ color: '#00f5ff', filter: 'drop-shadow(0 0 6px rgba(0,245,255,1))' }} />
             </div>
             <div>
-              <GlitchText text="ISL.VISION" tag="h1" interval={5000}
+              <GlitchText text="SIGN.TALKER" tag="h1" interval={5000}
                 className="text-lg font-black tracking-widest text-white font-orbitron block"
                 style={{ textShadow: '0 0 18px rgba(0,245,255,0.45)' }} />
               <div className="flex items-center gap-1.5 mt-0.5">

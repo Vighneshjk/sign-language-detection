@@ -117,7 +117,7 @@ const BootLoader: React.FC = () => {
       >
         <h1 className="text-4xl font-black uppercase tracking-[0.5em] text-white font-orbitron mb-1"
           style={{ textShadow: '0 0 30px rgba(0,245,255,0.6), 0 0 80px rgba(0,245,255,0.2)' }}>
-          ISL<span style={{ color: '#00f5ff' }}>.</span>VISION
+          SIGN<span style={{ color: '#00f5ff' }}>.</span>TALKER
         </h1>
         <p className="text-[9px] font-mono tracking-[0.5em] uppercase"
           style={{ color: 'rgba(0,245,255,0.35)' }}>

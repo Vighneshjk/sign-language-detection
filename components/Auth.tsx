@@ -139,7 +139,7 @@ const Auth: React.FC<AuthProps> = ({ onLogin }) => {
           </div>
 
           <GlitchText
-            text="ISL.VISION"
+            text="SIGN.TALKER"
             tag="h1"
             interval={4000}
             className="text-4xl font-black uppercase tracking-[0.4em] text-white font-orbitron block mb-2"
@@ -262,7 +262,7 @@ const Auth: React.FC<AuthProps> = ({ onLogin }) => {
 
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }}
           className="text-center text-[8px] text-slate-800 mt-6 font-mono uppercase tracking-widest">
-          AES-256 · JWT · ISL Vision v4.2.0 · Neural Engine Active
+          AES-256 · JWT · SignTalker v4.2.0 · Neural Engine Active
         </motion.p>
       </motion.div>
     </div>

@@ -21,8 +21,6 @@ export const ISL_NUMBERS: GestureInfo[] = Array.from({ length: 10 }).map((_, i) 
 export const ISL_WORDS: GestureInfo[] = [
   { name: 'Hello', description: 'Open right hand, wave side to side', category: 'Common Word' },
   { name: 'Thanks', description: 'Flat hand from chin, swept forward', category: 'Common Word' },
-  { name: 'ILoveYou', description: 'Thumb, index, and pinky extended', category: 'Common Word', imageUrl: '/assets/iloveyou.png' },
-  { name: 'IMissYou', description: 'Hand moves from side of face to chest', category: 'Common Word', imageUrl: '/assets/imissyou.png' },
   { name: 'Yes', description: 'Closed fist nods up and down', category: 'Common Word' },
   { name: 'No', description: 'Index finger wag side to side', category: 'Common Word' },
   { name: 'Help', description: 'Thumb-up fist lifts off flat palm', category: 'Common Word' },
